@@ -189,34 +189,40 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 .arm-flag{position:absolute;left:165px;bottom:140px;width:40px;height:4px;background:black;transform:rotate(-40deg);}
 
 /* Flag */
-.flag-pole{position:absolute;left:150px;bottom:155px;width:80px;height:80px;background:black;}
+.flag-pole{position:absolute;left:150px;bottom:155px;width:4px;height:80px;background:black;}
 .flag {
     position: absolute;
-    width: 80px;
-    height: 35px;
-    background: crimson;
-    left: 95px;          /* attached behind rider hand */
+    width: 90px;
+    height: 45px;
+    left: 95px;
     top: -90px;
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    font-family: Arial, sans-serif;
 
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
 
-    /* Flip triangle to trail backward */
-    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    font-size: 12px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    color: navy;
 
-    animation: wave 0.9s ease-in-out infinite;
+    border-radius: 2px;
+
+    /* Make triangle tail like cloth */
+    clip-path: polygon(100% 0, 0 0, 0 50%, 0 100%, 100% 100%, 85% 50%);
+
     transform-origin: left center;
+    animation: wave 0.8s ease-in-out infinite;
 }
 
-/* Waving backward (wind resistance) */
+/* Three stripes */
+.flag .saffron { background: #ff9933; flex: 1; }
+.flag .white   { background: white; flex: 1; display:flex; align-items:center; justify-content:center;}
+.flag .green   { background: #138808; flex: 1; }
+
+/* Subtle cloth motion */
 @keyframes wave {
-    0%, 100% { transform: skewY(0deg); }
-    50%      { transform: skewY(10deg); }
+    0%, 100% { transform: skewY(0deg) rotate(0deg); }
+    50% { transform: skewY(8deg) rotate(-2deg); }
 }
 
 
@@ -305,7 +311,12 @@ body { margin:0; overflow:hidden; font-family:Arial; }
       <div class="arm-flag"></div>
 
       <div class="flag-pole"></div>
-      <div class="flag">SANDESH</div>
+      <div class="flag">
+    <div class="saffron"></div>
+    <div class="white">Sandesh</div>
+    <div class="green"></div>
+</div>
+
 
       <div class="heat"></div>
 
