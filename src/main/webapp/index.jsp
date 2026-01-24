@@ -254,42 +254,62 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 
 
 /* Flag */
-.flag-pole{position:absolute;left:150px;bottom:155px;width:4px;height:80px;background:black;}
+/* Flag pole (rod fixed to bike) */
+.flag-pole {
+    position: absolute;
+    width: 4px;
+    height: 120px;
+    background: #333;
+    left: 130px;     /* adjust according to your rider position */
+    bottom: 140px;
+    border-radius: 2px;
+    z-index: 12;
+}
+
+/* Flag cloth */
 .flag {
     position: absolute;
-    width: 90px;
-    height: 45px;
-    left: 95px;
-    top: -90px;
+    width: 120px;
+    height: 60px;
+
+    left: 134px;     /* starts exactly from pole */
+    bottom: 180px;
 
     display: flex;
     flex-direction: column;
 
-    font-size: 12px;
-    font-weight: bold;
-    font-family: Arial, sans-serif;
-    color: navy;
-
-    border-radius: 2px;
-
-    /* Make triangle tail like cloth */
-    clip-path: polygon(100% 0, 0 0, 0 50%, 0 100%, 100% 100%, 85% 50%);
-
     transform-origin: left center;
-    animation: wave 0.8s ease-in-out infinite;
+    animation: flagWave 0.8s ease-in-out infinite;
+
+    /* slight cloth curve */
+    border-radius: 2px;
+    clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%);
+    z-index: 11;
 }
 
-/* Three stripes */
-.flag .saffron { background: #ff9933; flex: 1; }
-.flag .white   { background: white; flex: 1; display:flex; align-items:center; justify-content:center;}
-.flag .green   { background: #138808; flex: 1; }
+/* Stripes */
+.stripe { flex: 1; }
+.saffron { background: #FF9933; }
+.white   { background: white; position: relative; }
+.green   { background: #138808; }
 
-/* Subtle cloth motion */
-@keyframes wave {
-    0%, 100% { transform: skewY(0deg) rotate(0deg); }
-    50% { transform: skewY(8deg) rotate(-2deg); }
+/* Ashoka Chakra */
+.chakra {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #000080;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
+/* Cloth waving */
+@keyframes flagWave {
+    0%,100% { transform: skewY(0deg) rotate(0deg); }
+    50%     { transform: skewY(10deg) rotate(-2deg); }
+}
 
 /* Exhaust heat */
 .heat {
@@ -361,6 +381,15 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 
       <div class="wheel back"></div>
       <div class="wheel front"></div>
+      <div class="flag-pole"></div>
+
+<div class="flag">
+    <div class="stripe saffron"></div>
+    <div class="stripe white">
+        <div class="chakra"></div>
+    </div>
+    <div class="stripe green"></div>
+</div>
 
       <div class="frame"></div>
       <div class="tank"></div>
