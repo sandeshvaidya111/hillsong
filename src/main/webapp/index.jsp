@@ -189,7 +189,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 .arm-flag{position:absolute;left:165px;bottom:140px;width:40px;height:4px;background:black;transform:rotate(-40deg);}
 
 /* Flag */
-.flag-pole{position:absolute;left:150px;bottom:155px;width:4px;height:80px;background:black;}
+.flag-pole{position:absolute;left:150px;bottom:155px;width:80px;height:80px;background:black;}
 .flag {
     position: absolute;
     width: 80px;
