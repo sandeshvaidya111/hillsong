@@ -57,6 +57,61 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
+/* Palm trees layer (parallax - slow) */
+.palms {
+  position:absolute;
+  bottom:140px;
+  width:200%;
+  height:200px;
+  pointer-events:none;
+  animation: palmsMove 60s linear infinite;
+}
+
+@keyframes palmsMove {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.palm {
+  position:absolute;
+  bottom:0;
+  width:6px;
+  height:60px;
+  background:#5b3a1e;
+}
+.palm::before {
+  content:"";
+  position:absolute;
+  top:-25px;
+  left:-25px;
+  width:60px;
+  height:40px;
+  border-radius:50%;
+  background:radial-gradient(circle, #2f7d32 40%, transparent 42%);
+}
+
+/* Bushes layer (fast, tied to road motion) */
+.bushes {
+  position:absolute;
+  bottom:90px;
+  width:200%;
+  height:80px;
+  animation: bushesMove 2s linear infinite;
+}
+
+@keyframes bushesMove {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.bush {
+  position:absolute;
+  bottom:0;
+  width:50px;
+  height:25px;
+  background:#2e6b2e;
+  border-radius:50%;
+}
 
 /* Bike group movement with acceleration */
 .bike-group {
@@ -179,6 +234,37 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 
   <div class="sun"></div>
   <div class="dunes"></div>
+<!-- Palm trees -->
+<div class="palms">
+  <div class="palm" style="left:10%"></div>
+  <div class="palm" style="left:25%"></div>
+  <div class="palm" style="left:40%"></div>
+  <div class="palm" style="left:60%"></div>
+  <div class="palm" style="left:80%"></div>
+
+  <!-- repeated for seamless loop -->
+  <div class="palm" style="left:110%"></div>
+  <div class="palm" style="left:130%"></div>
+  <div class="palm" style="left:150%"></div>
+  <div class="palm" style="left:170%"></div>
+</div>
+
+<!-- Bushes near road -->
+<div class="bushes">
+  <div class="bush" style="left:5%"></div>
+  <div class="bush" style="left:15%"></div>
+  <div class="bush" style="left:30%"></div>
+  <div class="bush" style="left:50%"></div>
+  <div class="bush" style="left:65%"></div>
+  <div class="bush" style="left:80%"></div>
+
+  <!-- repeat -->
+  <div class="bush" style="left:105%"></div>
+  <div class="bush" style="left:120%"></div>
+  <div class="bush" style="left:140%"></div>
+  <div class="bush" style="left:165%"></div>
+</div>
+
   <div class="road"></div>
 
   <div class="bike-group">
