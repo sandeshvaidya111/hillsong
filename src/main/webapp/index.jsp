@@ -190,19 +190,35 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 
 /* Flag */
 .flag-pole{position:absolute;left:150px;bottom:155px;width:4px;height:80px;background:black;}
-.flag{
-  position:absolute;
-  left:154px;
-  bottom:200px;
-  width:120px;
-  height:50px;
-  background:linear-gradient(orange,white,green);
-  display:flex;align-items:center;justify-content:center;
-  font-weight:bold;
-  transform-origin:left center;
-  animation: wave .8s infinite alternate ease-in-out;
+.flag {
+    position: absolute;
+    width: 80px;
+    height: 35px;
+    background: crimson;
+    left: 95px;          /* attached behind rider hand */
+    top: -90px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Flip triangle to trail backward */
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+
+    animation: wave 0.9s ease-in-out infinite;
+    transform-origin: left center;
 }
-@keyframes wave { to { transform: skewY(8deg); } }
+
+/* Waving backward (wind resistance) */
+@keyframes wave {
+    0%, 100% { transform: skewY(0deg); }
+    50%      { transform: skewY(10deg); }
+}
+
 
 /* Exhaust heat */
 .heat {
