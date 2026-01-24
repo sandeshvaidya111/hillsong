@@ -21,22 +21,22 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Sun */
 .sun { width:90px;height:90px;background:gold;border-radius:50%;position:absolute;top:40px;right:80px; }
 
-/* Bike movement LEFT → RIGHT */
+/* Bike movement */
 .bike-group {
   position:absolute;
   bottom:110px;
   left:-400px;
-  width:400px;
-  height:200px;
+  width:420px;
+  height:220px;
   animation: moveBike 12s linear infinite;
 }
 
 @keyframes moveBike {
-  from { left:-400px; }
+  from { left:-420px; }
   to   { left:110%; }
 }
 
-/* Suspension bounce */
+/* Suspension */
 .bike {
   position:relative;
   width:100%;
@@ -56,8 +56,8 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   animation: spin 0.5s linear infinite;
 }
 
-.wheel.back { left:60px; }
-.wheel.front { left:250px; }
+.wheel.back { left:70px; }
+.wheel.front { left:280px; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -80,16 +80,19 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 }
 
 /* Frame */
-.frame { position:absolute; left:100px; bottom:50px; width:200px; height:6px; background:black; }
-.tank { position:absolute; left:160px; bottom:80px; width:70px; height:35px; background:crimson; border-radius:10px; }
-.seat { position:absolute; left:130px; bottom:85px; width:50px; height:10px; background:#333; }
+.frame { position:absolute; left:120px; bottom:50px; width:200px; height:6px; background:black; }
+.tank { position:absolute; left:190px; bottom:80px; width:70px; height:35px; background:crimson; border-radius:10px; }
+
+/* Seats */
+.seat { position:absolute; left:160px; bottom:90px; width:50px; height:10px; background:#222; border-radius:5px; }
+.backseat { position:absolute; left:120px; bottom:95px; width:45px; height:10px; background:#444; border-radius:5px; }
 
 /* Chain */
 .chain {
   position:absolute;
-  left:80px;
+  left:100px;
   bottom:40px;
-  width:170px;
+  width:180px;
   height:3px;
   background: repeating-linear-gradient(90deg, #555 0 10px, #999 10px 20px);
   animation: chainMove 0.2s linear infinite;
@@ -100,13 +103,48 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 }
 
 /* Handle */
-.handle { position:absolute; left:270px; bottom:110px; width:30px; height:4px; background:black; }
+.handle { position:absolute; left:310px; bottom:120px; width:35px; height:4px; background:black; }
 
-/* Rider body */
+/* Headlight */
+.headlight {
+  position:absolute;
+  left:345px;
+  bottom:110px;
+  width:18px;
+  height:18px;
+  background:yellow;
+  border-radius:50%;
+  box-shadow: 0 0 20px 8px rgba(255,255,150,0.8);
+}
+
+/* Mudguards */
+.mudguard-front {
+  position:absolute;
+  left:270px;
+  bottom:35px;
+  width:90px;
+  height:40px;
+  border:4px solid black;
+  border-bottom:none;
+  border-radius:90px 90px 0 0;
+}
+
+.mudguard-back {
+  position:absolute;
+  left:60px;
+  bottom:35px;
+  width:90px;
+  height:40px;
+  border:4px solid black;
+  border-bottom:none;
+  border-radius:90px 90px 0 0;
+}
+
+/* Rider */
 .rider {
   position:absolute;
-  left:150px;
-  bottom:115px;
+  left:180px;
+  bottom:120px;
   width:20px;
   height:45px;
   background:black;
@@ -120,63 +158,62 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width:20px;height:20px;border-radius:50%;background:black;
 }
 
-/* Arm to handle */
+/* Arms */
 .arm-handle {
   position:absolute;
-  left:170px;
-  bottom:130px;
-  width:50px;
+  left:200px;
+  bottom:135px;
+  width:70px;
   height:4px;
   background:black;
-  transform: rotate(10deg);
+  transform: rotate(8deg);
 }
 
-/* Arm holding flag */
 .arm-flag {
   position:absolute;
-  left:140px;
-  bottom:135px;
+  left:165px;
+  bottom:140px;
   width:40px;
   height:4px;
   background:black;
   transform: rotate(-40deg);
 }
 
-/* Flag pole */
+/* Flag */
 .flag-pole {
   position:absolute;
-  left:125px;
-  bottom:150px;
+  left:150px;
+  bottom:155px;
   width:4px;
   height:80px;
   background:black;
 }
 
-/* Flag */
 .flag {
   position:absolute;
-  left:129px;
+  left:154px;
   bottom:200px;
-  width:100px;
+  width:110px;
   height:50px;
   background:linear-gradient(orange, white, green);
   display:flex;
   align-items:center;
   justify-content:center;
   font-weight:bold;
+  font-size:14px;
   animation: wave 0.8s infinite alternate ease-in-out;
   transform-origin:left center;
 }
 
 @keyframes wave {
   from { transform: skewY(0deg); }
-  to   { transform: skewY(-8deg); }
+  to   { transform: skewY(-10deg); }
 }
 
-/* Dust trail */
+/* Dust */
 .dust {
   position:absolute;
-  left:20px;
+  left:40px;
   bottom:20px;
   width:10px;height:10px;
   background:rgba(180,140,90,0.6);
@@ -208,14 +245,24 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   <div class="bike-group">
     <div class="bike">
 
+      <!-- Wheels -->
       <div class="wheel back"></div>
       <div class="wheel front"></div>
 
+      <!-- Mudguards -->
+      <div class="mudguard-back"></div>
+      <div class="mudguard-front"></div>
+
+      <!-- Body -->
       <div class="frame"></div>
       <div class="tank"></div>
       <div class="seat"></div>
+      <div class="backseat"></div>
       <div class="handle"></div>
       <div class="chain"></div>
+
+      <!-- Headlight -->
+      <div class="headlight"></div>
 
       <!-- Rider -->
       <div class="rider"></div>
