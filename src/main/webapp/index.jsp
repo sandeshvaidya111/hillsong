@@ -260,19 +260,17 @@ body { margin:0; overflow:hidden; font-family:Arial; }
     width: 4px;
     height: 120px;
     background: #333;
-    left: 130px;     /* adjust according to your rider position */
+    left: 130px;
     bottom: 140px;
     border-radius: 2px;
     z-index: 12;
 }
 
-/* Flag cloth */
 .flag {
     position: absolute;
     width: 120px;
     height: 60px;
-
-    left: 134px;     /* starts exactly from pole */
+    left: 134px;
     bottom: 180px;
 
     display: flex;
@@ -281,19 +279,16 @@ body { margin:0; overflow:hidden; font-family:Arial; }
     transform-origin: left center;
     animation: flagWave 0.8s ease-in-out infinite;
 
-    /* slight cloth curve */
     border-radius: 2px;
     clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%);
     z-index: 11;
 }
 
-/* Stripes */
 .stripe { flex: 1; }
 .saffron { background: #FF9933; }
 .white   { background: white; position: relative; }
 .green   { background: #138808; }
 
-/* Ashoka Chakra */
 .chakra {
     position: absolute;
     width: 18px;
@@ -305,11 +300,11 @@ body { margin:0; overflow:hidden; font-family:Arial; }
     transform: translate(-50%, -50%);
 }
 
-/* Cloth waving */
 @keyframes flagWave {
     0%,100% { transform: skewY(0deg) rotate(0deg); }
     50%     { transform: skewY(10deg) rotate(-2deg); }
 }
+
 
 /* Exhaust heat */
 .heat {
@@ -410,12 +405,16 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 </div>
 
 
-      <div class="flag-pole"></div>
-      <div class="flag">
-    <div class="saffron"></div>
-    <div class="white">Sandesh</div>
-    <div class="green"></div>
+     <div class="flag-pole"></div>
+
+<div class="flag">
+    <div class="stripe saffron"></div>
+    <div class="stripe white">
+        <div class="chakra"></div>
+    </div>
+    <div class="stripe green"></div>
 </div>
+
 
 
       <div class="heat"></div>
