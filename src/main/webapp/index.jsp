@@ -183,10 +183,75 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 }
 
 /* Rider */
-.rider{position:absolute;left:180px;bottom:120px;width:20px;height:45px;background:black;transform:rotate(-10deg);}
-.rider::before{content:"";position:absolute;top:-20px;width:20px;height:20px;border-radius:50%;background:black;}
-.arm-handle{position:absolute;left:200px;bottom:135px;width:70px;height:4px;background:black;transform:rotate(8deg);}
-.arm-flag{position:absolute;left:165px;bottom:140px;width:40px;height:4px;background:black;transform:rotate(-40deg);}
+.rider {
+    position: absolute;
+    bottom: 90px;
+    left: 70px;
+}
+
+/* Helmet */
+.helmet {
+    width: 22px;
+    height: 22px;
+    background: #222;
+    border-radius: 50%;
+    position: absolute;
+    top: -45px;
+    left: 10px;
+}
+
+/* Body */
+.torso {
+    width: 30px;
+    height: 40px;
+    background: #444;
+    border-radius: 10px;
+    position: absolute;
+    top: -25px;
+    left: 5px;
+    transform: rotate(-10deg);
+}
+
+/* Arms */
+.arm {
+    width: 28px;
+    height: 6px;
+    background: #333;
+    border-radius: 5px;
+    position: absolute;
+    top: -10px;
+}
+
+.front-arm {
+    left: 25px;
+    transform: rotate(10deg);
+}
+
+.back-arm {
+    left: -10px;
+    transform: rotate(-30deg);
+}
+
+/* Legs */
+.leg {
+    width: 35px;
+    height: 6px;
+    background: #222;
+    border-radius: 5px;
+    position: absolute;
+    top: 5px;
+}
+
+.front-leg {
+    left: 20px;
+    transform: rotate(20deg);
+}
+
+.back-leg {
+    left: -5px;
+    transform: rotate(-20deg);
+}
+
 
 /* Flag */
 .flag-pole{position:absolute;left:150px;bottom:155px;width:4px;height:80px;background:black;}
@@ -306,9 +371,15 @@ body { margin:0; overflow:hidden; font-family:Arial; }
       <div class="headlight"></div>
       <div class="beam"></div>
 
-      <div class="rider"></div>
-      <div class="arm-handle"></div>
-      <div class="arm-flag"></div>
+     <div class="rider">
+  <div class="helmet"></div>
+  <div class="torso"></div>
+  <div class="arm front-arm"></div>
+  <div class="arm back-arm"></div>
+  <div class="leg front-leg"></div>
+  <div class="leg back-leg"></div>
+</div>
+
 
       <div class="flag-pole"></div>
       <div class="flag">
