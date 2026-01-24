@@ -21,22 +21,22 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Sun */
 .sun { width:90px;height:90px;background:gold;border-radius:50%;position:absolute;top:40px;right:80px; }
 
-/* Bike movement */
+/* Bike movement LEFT → RIGHT */
 .bike-group {
   position:absolute;
   bottom:110px;
-  right:-400px;
+  left:-400px;
   width:400px;
   height:200px;
   animation: moveBike 12s linear infinite;
 }
 
 @keyframes moveBike {
-  from { right:-400px; }
-  to   { right:110%; }
+  from { left:-400px; }
+  to   { left:110%; }
 }
 
-/* Bounce (suspension) */
+/* Suspension bounce */
 .bike {
   position:relative;
   width:100%;
@@ -102,7 +102,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Handle */
 .handle { position:absolute; left:270px; bottom:110px; width:30px; height:4px; background:black; }
 
-/* Rider (leaning) */
+/* Rider body */
 .rider {
   position:absolute;
   left:150px;
@@ -110,7 +110,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width:20px;
   height:45px;
   background:black;
-  transform: rotate(-15deg);
+  transform: rotate(-10deg);
 }
 .rider::before {
   content:"";
@@ -120,10 +120,63 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width:20px;height:20px;border-radius:50%;background:black;
 }
 
-/* Dust */
+/* Arm to handle */
+.arm-handle {
+  position:absolute;
+  left:170px;
+  bottom:130px;
+  width:50px;
+  height:4px;
+  background:black;
+  transform: rotate(10deg);
+}
+
+/* Arm holding flag */
+.arm-flag {
+  position:absolute;
+  left:140px;
+  bottom:135px;
+  width:40px;
+  height:4px;
+  background:black;
+  transform: rotate(-40deg);
+}
+
+/* Flag pole */
+.flag-pole {
+  position:absolute;
+  left:125px;
+  bottom:150px;
+  width:4px;
+  height:80px;
+  background:black;
+}
+
+/* Flag */
+.flag {
+  position:absolute;
+  left:129px;
+  bottom:200px;
+  width:100px;
+  height:50px;
+  background:linear-gradient(orange, white, green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  animation: wave 0.8s infinite alternate ease-in-out;
+  transform-origin:left center;
+}
+
+@keyframes wave {
+  from { transform: skewY(0deg); }
+  to   { transform: skewY(-8deg); }
+}
+
+/* Dust trail */
 .dust {
   position:absolute;
-  left:30px;
+  left:20px;
   bottom:20px;
   width:10px;height:10px;
   background:rgba(180,140,90,0.6);
@@ -164,8 +217,16 @@ body { margin:0; overflow:hidden; font-family:Arial; }
       <div class="handle"></div>
       <div class="chain"></div>
 
+      <!-- Rider -->
       <div class="rider"></div>
+      <div class="arm-handle"></div>
+      <div class="arm-flag"></div>
 
+      <!-- Flag -->
+      <div class="flag-pole"></div>
+      <div class="flag">SANDESH</div>
+
+      <!-- Dust -->
       <div class="dust"></div>
       <div class="dust dust2"></div>
       <div class="dust dust3"></div>
