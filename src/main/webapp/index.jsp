@@ -11,11 +11,11 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Desert background */
+/* Desert scene */
 .scene {
     width: 100%;
     height: 100vh;
-    background: linear-gradient(#87ceeb 40%, #f4a460 40%, #d28b5c);
+    background: linear-gradient(#87ceeb 40%, #f7c873 40%, #dba25f);
     position: relative;
 }
 
@@ -23,10 +23,9 @@ body {
 .text {
     text-align: center;
     padding-top: 20px;
-    z-index: 10;
     position: relative;
+    z-index: 10;
 }
-
 .r1 { color: red; }
 .r2 { color: orange; }
 .r3 { color: green; }
@@ -34,60 +33,72 @@ body {
 
 /* Sun */
 .sun {
+    position: absolute;
     width: 100px;
     height: 100px;
     background: gold;
     border-radius: 50%;
-    position: absolute;
+    top: 50px;
     right: 80px;
-    top: 60px;
 }
 
-/* Rider group moves */
-.rider-group {
+/* Moving group */
+.group {
     position: absolute;
     bottom: 140px;
-    right: -300px;
-    width: 300px;
-    height: 200px;
-    animation: ride 12s linear infinite;
+    right: -400px;
+    width: 400px;
+    height: 250px;
+    animation: travel 14s linear infinite;
 }
 
-@keyframes ride {
-    from { right: -300px; }
+@keyframes travel {
+    from { right: -400px; }
     to   { right: 110%; }
 }
 
-/* Horse body */
-.horse {
+/* Camel body */
+.camel {
     position: absolute;
     bottom: 0;
-    left: 60px;
-    width: 140px;
-    height: 60px;
-    background: #4b2e1e;
-    border-radius: 40px;
+    left: 80px;
+    width: 180px;
+    height: 70px;
+    background: #8b5a2b;
+    border-radius: 60px;
 }
 
-/* Horse neck */
+/* Camel humps */
+.hump1, .hump2 {
+    position: absolute;
+    width: 60px;
+    height: 50px;
+    background: #8b5a2b;
+    border-radius: 50%;
+    top: -25px;
+}
+.hump1 { left: 40px; }
+.hump2 { left: 90px; }
+
+/* Neck */
 .neck {
     position: absolute;
-    left: -20px;
-    top: -30px;
-    width: 30px;
-    height: 50px;
-    background: #4b2e1e;
-    transform: rotate(-20deg);
+    width: 25px;
+    height: 90px;
+    background: #8b5a2b;
+    left: -10px;
+    top: -60px;
+    transform: rotate(-15deg);
 }
 
-/* Horse head */
+/* Head */
 .head {
     position: absolute;
-    left: -45px;
-    top: -50px;
     width: 50px;
-    height: 30px;
-    background: #4b2e1e;
+    height: 25px;
+    background: #8b5a2b;
+    left: -35px;
+    top: -90px;
     border-radius: 10px;
 }
 
@@ -95,28 +106,28 @@ body {
 .leg {
     position: absolute;
     width: 8px;
-    height: 60px;
-    background: #2a160d;
-    bottom: -50px;
-    animation: run 0.6s infinite alternate;
+    height: 80px;
+    background: #5a3a1c;
+    bottom: -70px;
+    animation: walk 0.8s infinite alternate;
 }
 
 .leg1 { left: 20px; }
-.leg2 { left: 50px; animation-delay: .2s; }
-.leg3 { left: 90px; }
-.leg4 { left: 120px; animation-delay: .2s; }
+.leg2 { left: 60px; animation-delay: 0.2s; }
+.leg3 { left: 110px; }
+.leg4 { left: 150px; animation-delay: 0.2s; }
 
-@keyframes run {
-    from { transform: rotate(20deg); }
-    to   { transform: rotate(-20deg); }
+@keyframes walk {
+    from { transform: rotate(10deg); }
+    to   { transform: rotate(-15deg); }
 }
 
-/* Rider body */
+/* Rider */
 .rider {
     position: absolute;
     bottom: 50px;
-    left: 90px;
-    width: 25px;
+    left: 130px;
+    width: 22px;
     height: 40px;
     background: black;
 }
@@ -126,7 +137,7 @@ body {
     content: "";
     position: absolute;
     top: -20px;
-    left: 2px;
+    left: 1px;
     width: 20px;
     height: 20px;
     background: black;
@@ -140,14 +151,14 @@ body {
     height: 80px;
     background: black;
     top: -80px;
-    left: 12px;
+    left: 10px;
 }
 
 /* Flag */
 .flag {
     position: absolute;
     top: -70px;
-    left: 15px;
+    left: 14px;
     width: 80px;
     height: 35px;
     background: crimson;
@@ -158,12 +169,12 @@ body {
     align-items: center;
     justify-content: center;
     clip-path: polygon(0 0, 100% 50%, 0 100%);
-    animation: wave 0.8s infinite alternate;
+    animation: wave 0.7s infinite alternate;
 }
 
 @keyframes wave {
     from { transform: skewY(0deg); }
-    to   { transform: skewY(-10deg); }
+    to   { transform: skewY(-12deg); }
 }
 </style>
 </head>
@@ -180,10 +191,12 @@ body {
 
     <div class="sun"></div>
 
-    <!-- Rider + Horse -->
-    <div class="rider-group">
+    <!-- Camel Rider -->
+    <div class="group">
 
-        <div class="horse">
+        <div class="camel">
+            <div class="hump1"></div>
+            <div class="hump2"></div>
             <div class="neck"></div>
             <div class="head"></div>
 
@@ -199,7 +212,6 @@ body {
         </div>
 
     </div>
-
 </div>
 </body>
 </html>
