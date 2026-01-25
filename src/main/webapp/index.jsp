@@ -153,7 +153,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   position: absolute;
   bottom: 0;
   left: 20px;
-  border-radius: 10px;
+  border-radius: 30px;
   border: 2px solid #111;
 }
 
