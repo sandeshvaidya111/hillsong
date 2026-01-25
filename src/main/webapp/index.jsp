@@ -300,9 +300,8 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width: 40px;
   height: 60px;
   background: rgba(100, 100, 100, 0.3);
-  filter: blur(15px);
   border-radius: 50%;
-  animation: smokePuff 2s infinite;
+  animation: smokePuff 4s infinite;
 }
 
 @keyframes smokePuff {
@@ -335,25 +334,26 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   z-index: 12;
 }
 
-/* Flag - properly attached to pole */
-.flag-container {
+
+/* Flag Container - MOVED TO LEFT SIDE */
+.flag-container-left {
   position: absolute;
-  left: 130px; /* Attached to pole */
+  left: 105px; /* Changed from 405px to 105px */
   bottom: 200px; /* Same as pole bottom */
   width: 120px;
   height: 80px;
   z-index: 11;
 }
 
-/* Flag with proper waving */
-.flag {
+/* Flag on LEFT side with proper waving */
+.flag-left {
   position: absolute;
   width: 100%;
   height: 100%;
-  left: 0;
+  right: 0; /* Changed from left: 0 to right: 0 */
   top: 0;
-  transform-origin: left center;
-  animation: waveFlag 2.5s infinite ease-in-out;
+  transform-origin: right center; /* Changed from left center to right center */
+  animation: waveFlagLeft 2.5s infinite ease-in-out; /* New animation */
   background: linear-gradient(to bottom, 
     #FF9933 0%, 
     #FF9933 33.33%, 
@@ -361,20 +361,21 @@ body { margin:0; overflow:hidden; font-family:Arial; }
     white 66.66%, 
     #138808 66.66%, 
     #138808 100%);
-  border-radius: 2px 4px 4px 2px;
-  box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+  border-radius: 4px 2px 2px 4px; /* Changed border radius */
+  box-shadow: -2px 0 5px rgba(0,0,0,0.2); /* Changed shadow direction */
 }
 
-@keyframes waveFlag {
+/* Different animation for left side flag */
+@keyframes waveFlagLeft {
   0% { transform: skewY(0deg) scaleX(1); }
-  25% { transform: skewY(5deg) scaleX(0.95); }
+  25% { transform: skewY(-5deg) scaleX(0.95); }
   50% { transform: skewY(0deg) scaleX(0.9); }
-  75% { transform: skewY(-5deg) scaleX(0.95); }
+  75% { transform: skewY(5deg) scaleX(0.95); }
   100% { transform: skewY(0deg) scaleX(1); }
 }
 
 /* Chakra - fixed and visible */
-.chakra-container {
+.chakra-container-left {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -384,13 +385,13 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   z-index: 2;
 }
 
-.chakra {
+.chakra-left {
   position: relative;
   width: 100%;
   height: 100%;
 }
 
-.chakra-circle {
+.chakra-circle-left {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -400,7 +401,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 }
 
 /* Spokes - now visible with proper styling */
-.spoke {
+.spoke-left {
   position: absolute;
   width: 1.5px;
   height: 50%;
@@ -410,6 +411,8 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   transform-origin: bottom center;
   transform: translateX(-50%) rotate(calc(var(--i) * 15deg));
 }
+
+
 
 /* Tank movement bounce */
 .tank-movement {
