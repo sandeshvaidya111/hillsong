@@ -57,6 +57,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
+
 /* Palm trees layer (parallax - slow) */
 .palms {
   position:absolute;
@@ -66,12 +67,10 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   pointer-events:none;
   animation: palmsMove 60s linear infinite;
 }
-
 @keyframes palmsMove {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
-
 .palm {
   position:absolute;
   bottom:0;
@@ -98,12 +97,10 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   height:80px;
   animation: bushesMove 2s linear infinite;
 }
-
 @keyframes bushesMove {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
-
 .bush {
   position:absolute;
   bottom:0;
@@ -113,213 +110,325 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   border-radius:50%;
 }
 
-/* Bike group movement with acceleration */
-.bike-group {
+/* Tank group movement with acceleration */
+.tank-group {
   position:absolute;
-  bottom:80px;
-  left:-400px;
-  width:420px;
-  height:220px;
-  animation: moveBike 14s infinite;
+  bottom:60px;
+  left:-600px;
+  width:500px;
+  height:200px;
+  animation: moveTank 18s infinite;
 }
-@keyframes moveBike {
-  0%   { left:-420px; }
-  30%  { left:20%; }     /* accelerate */
-  60%  { left:60%; }     /* cruise */
+@keyframes moveTank {
+  0%   { left:-600px; }
+  30%  { left:15%; }     /* accelerate */
+  60%  { left:55%; }     /* cruise */
   100% { left:110%; }    /* exit */
 }
 
-/* Suspension */
-.bike { position:relative; width:100%; height:100%; animation:bounce .5s infinite alternate ease-in-out; }
-@keyframes bounce { to { transform: translateY(6px); } }
+/* Tank body */
+.tank {
+  position:relative;
+  width:100%;
+  height:100%;
+}
 
-/* Shadow */
-.shadow {
+/* Tank shadow */
+.tank-shadow {
   position:absolute;
-  bottom:10px;
-  left:60px;
-  width:300px;
-  height:20px;
-  background:rgba(0,0,0,0.3);
-  filter: blur(8px);
+  bottom:15px;
+  left:40px;
+  width:400px;
+  height:25px;
+  background:rgba(0,0,0,0.4);
+  filter: blur(10px);
   border-radius:50%;
 }
 
-/* Wheels */
+/* Tank treads */
+.tread {
+  width:420px;
+  height:60px;
+  background: linear-gradient(to bottom, #333, #222, #333);
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  border-radius: 10px;
+  border: 2px solid #111;
+}
+
+.tread-pattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 25px,
+    #555 25px 30px,
+    transparent 30px 55px
+  );
+  border-radius: 8px;
+}
+
+/* Tank hull */
+.hull {
+  position: absolute;
+  width: 380px;
+  height: 120px;
+  background: linear-gradient(to right, #556B2F, #6B8E23, #556B2F);
+  bottom: 40px;
+  left: 40px;
+  border-radius: 10px 10px 0 0;
+  border: 2px solid #2F4F2F;
+}
+
+/* Turret */
+.turret {
+  position: absolute;
+  width: 180px;
+  height: 80px;
+  background: linear-gradient(to right, #556B2F, #6B8E23);
+  border-radius: 15px;
+  bottom: 140px;
+  left: 150px;
+  border: 2px solid #2F4F2F;
+}
+
+/* Gun barrel */
+.gun {
+  position: absolute;
+  width: 200px;
+  height: 20px;
+  background: linear-gradient(to right, #444, #222, #444);
+  border-radius: 10px;
+  bottom: 170px;
+  left: 280px;
+  border: 1px solid #111;
+}
+
+/* Gun muzzle */
+.muzzle {
+  position: absolute;
+  width: 25px;
+  height: 30px;
+  background: linear-gradient(to right, #555, #333);
+  border-radius: 0 50% 50% 0;
+  bottom: 165px;
+  left: 480px;
+}
+
+/* Tank hatch */
+.hatch {
+  position: absolute;
+  width: 50px;
+  height: 30px;
+  background: #2F4F2F;
+  border-radius: 10px;
+  bottom: 180px;
+  left: 200px;
+  border: 2px solid #111;
+}
+
+/* Tank commander */
+.commander {
+  position: absolute;
+  width: 25px;
+  height: 35px;
+  background: #444;
+  border-radius: 5px;
+  bottom: 215px;
+  left: 215px;
+}
+
+.commander-head {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #333;
+  border-radius: 50%;
+  bottom: 250px;
+  left: 218px;
+}
+
+/* Tank wheels */
 .wheel {
-  width:70px;height:70px;border:5px solid black;border-radius:50%;
-  position:absolute;bottom:0;
-  animation: spin .4s linear infinite;
+  width: 40px;
+  height: 40px;
+  background: #222;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 15px;
+  border: 3px solid #111;
 }
-.wheel.back { left:70px; }
-.wheel.front { left:280px; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.wheel::after,.wheel::before{
-  content:"";position:absolute;top:50%;left:50%;background:black;
+
+.wheel::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  background: #555;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
 }
-.wheel::after{width:2px;height:100%;transform:translate(-50%,-50%);}
-.wheel::before{width:100%;height:2px;transform:translate(-50%,-50%);}
 
-/* Body */
-.frame{position:absolute;left:120px;bottom:50px;width:200px;height:6px;background:black;}
-.tank{position:absolute;left:190px;bottom:80px;width:70px;height:35px;background:crimson;border-radius:10px;}
-.seat{position:absolute;left:160px;bottom:90px;width:50px;height:10px;background:#222;}
-.backseat{position:absolute;left:120px;bottom:95px;width:45px;height:10px;background:#444;}
-.handle{position:absolute;left:310px;bottom:120px;width:35px;height:4px;background:black;}
+.wheel-1 { left: 60px; }
+.wheel-2 { left: 120px; }
+.wheel-3 { left: 180px; }
+.wheel-4 { left: 240px; }
+.wheel-5 { left: 300px; }
+.wheel-6 { left: 360px; }
 
-/* Headlight beam */
+/* Exhaust */
+.exhaust {
+  position: absolute;
+  width: 30px;
+  height: 40px;
+  background: linear-gradient(to top, #222, #333);
+  border-radius: 5px;
+  bottom: 100px;
+  left: 30px;
+  border: 2px solid #111;
+}
+
+/* Smoke effect */
+.smoke {
+  position: absolute;
+  left: 20px;
+  bottom: 140px;
+  width: 40px;
+  height: 60px;
+  background: rgba(100, 100, 100, 0.3);
+  filter: blur(15px);
+  border-radius: 50%;
+  animation: smokePuff 2s infinite;
+}
+
+@keyframes smokePuff {
+  0% { transform: translateY(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-20px) scale(1.2); opacity: 0.2; }
+  100% { transform: translateY(-40px) scale(1.5); opacity: 0; }
+}
+
+/* Headlights */
 .headlight {
-  position:absolute;left:350px;bottom:115px;
-  width:18px;height:18px;background:yellow;border-radius:50%;
-}
-.beam {
-  position:absolute;
-  left:360px;
-  bottom:100px;
-  width:200px;
-  height:120px;
-  background:linear-gradient(to right, rgba(255,255,200,0.4), transparent);
-  clip-path: polygon(0 40%, 100% 0, 100% 100%);
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: yellow;
+  border-radius: 50%;
+  bottom: 110px;
+  left: 420px;
+  box-shadow: 0 0 15px 5px rgba(255, 255, 200, 0.5);
 }
 
-/* Rider */
-.rider {
-    position: absolute;
-    bottom: 90px;
-    left: 70px;
-}
-
-/* Helmet */
-.helmet {
-    width: 22px;
-    height: 22px;
-    background: #222;
-    border-radius: 50%;
-    position: absolute;
-    top: -45px;
-    left: 10px;
-}
-
-/* Body */
-.torso {
-    width: 30px;
-    height: 40px;
-    background: #444;
-    border-radius: 10px;
-    position: absolute;
-    top: -25px;
-    left: 5px;
-    transform: rotate(-10deg);
-}
-
-/* Arms */
-.arm {
-    width: 28px;
-    height: 6px;
-    background: #333;
-    border-radius: 5px;
-    position: absolute;
-    top: -10px;
-}
-
-.front-arm {
-    left: 25px;
-    transform: rotate(10deg);
-}
-
-.back-arm {
-    left: -10px;
-    transform: rotate(-30deg);
-}
-
-/* Legs */
-.leg {
-    width: 35px;
-    height: 6px;
-    background: #222;
-    border-radius: 5px;
-    position: absolute;
-    top: 5px;
-}
-
-.front-leg {
-    left: 20px;
-    transform: rotate(20deg);
-}
-
-.back-leg {
-    left: -5px;
-    transform: rotate(-20deg);
-}
-
-
-/* Flag */
-/* Flag pole (rod fixed to bike) */
+/* Flag Pole - attached to tank */
 .flag-pole {
-    position: absolute;
-    width: 4px;
-    height: 120px;
-    background: #333;
-    left: 130px;
-    bottom: 140px;
-    border-radius: 2px;
-    z-index: 12;
+  position: absolute;
+  width: 5px;
+  height: 140px;
+  background: linear-gradient(to top, #333, #555, #333);
+  left: 300px;
+  bottom: 150px;
+  border-radius: 2px;
+  z-index: 12;
 }
 
+/* Flag - properly attached to pole */
+.flag-container {
+  position: absolute;
+  left: 405px; /* Attached to pole */
+  bottom: 200px; /* Same as pole bottom */
+  width: 120px;
+  height: 80px;
+  z-index: 11;
+}
+
+/* Flag with proper waving */
 .flag {
-    position: absolute;
-    width: 120px;
-    height: 60px;
-    left: 134px;
-    bottom: 180px;
-
-    display: flex;
-    flex-direction: column;
-
-    transform-origin: left center;
-    animation: flagWave 0.8s ease-in-out infinite;
-
-    border-radius: 2px;
-    clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%);
-    z-index: 11;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  transform-origin: left center;
+  animation: waveFlag 2.5s infinite ease-in-out;
+  background: linear-gradient(to bottom, 
+    #FF9933 0%, 
+    #FF9933 33.33%, 
+    white 33.33%, 
+    white 66.66%, 
+    #138808 66.66%, 
+    #138808 100%);
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.2);
 }
 
-.stripe { flex: 1; }
-.saffron { background: #FF9933; }
-.white   { background: white; position: relative; }
-.green   { background: #138808; }
+@keyframes waveFlag {
+  0% { transform: skewY(0deg) scaleX(1); }
+  25% { transform: skewY(5deg) scaleX(0.95); }
+  50% { transform: skewY(0deg) scaleX(0.9); }
+  75% { transform: skewY(-5deg) scaleX(0.95); }
+  100% { transform: skewY(0deg) scaleX(1); }
+}
+
+/* Chakra - fixed and visible */
+.chakra-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
 
 .chakra {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border: 2px solid #000080;
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
-@keyframes flagWave {
-    0%,100% { transform: skewY(0deg) rotate(0deg); }
-    50%     { transform: skewY(10deg) rotate(-2deg); }
+.chakra-circle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #000080;
+  border-radius: 50%;
+  background: white;
 }
 
-
-/* Exhaust heat */
-.heat {
-  position:absolute;
-  left:40px;
-  bottom:90px;
-  width:60px;
-  height:30px;
-  background:rgba(255,255,255,0.1);
-  filter: blur(8px);
-  animation: heat 1s infinite alternate;
+/* Spokes - now visible with proper styling */
+.spoke {
+  position: absolute;
+  width: 1.5px;
+  height: 50%;
+  background: #000080;
+  top: 0;
+  left: 50%;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(calc(var(--i) * 15deg));
 }
-@keyframes heat {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-10px); }
+
+/* Tank movement bounce */
+.tank-movement {
+  animation: tankBounce 1s infinite alternate ease-in-out;
+}
+
+@keyframes tankBounce {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(5px); }
+}
+
+/* Tread movement */
+.tread-move {
+  animation: treadMove 0.8s linear infinite;
+}
+
+@keyframes treadMove {
+  from { background-position: 0 0; }
+  to { background-position: 55px 0; }
 }
 </style>
 </head>
@@ -336,89 +445,101 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 
   <div class="sun"></div>
   <div class="dunes"></div>
-<!-- Palm trees -->
-<div class="palms">
-  <div class="palm" style="left:10%"></div>
-  <div class="palm" style="left:25%"></div>
-  <div class="palm" style="left:40%"></div>
-  <div class="palm" style="left:60%"></div>
-  <div class="palm" style="left:80%"></div>
 
-  <!-- repeated for seamless loop -->
-  <div class="palm" style="left:110%"></div>
-  <div class="palm" style="left:130%"></div>
-  <div class="palm" style="left:150%"></div>
-  <div class="palm" style="left:170%"></div>
-</div>
+  <!-- Palms -->
+  <div class="palms">
+    <div class="palm" style="left:10%"></div>
+    <div class="palm" style="left:25%"></div>
+    <div class="palm" style="left:40%"></div>
+    <div class="palm" style="left:60%"></div>
+    <div class="palm" style="left:80%"></div>
+    <div class="palm" style="left:110%"></div>
+    <div class="palm" style="left:130%"></div>
+    <div class="palm" style="left:150%"></div>
+    <div class="palm" style="left:170%"></div>
+  </div>
 
-<!-- Bushes near road -->
-<div class="bushes">
-  <div class="bush" style="left:5%"></div>
-  <div class="bush" style="left:15%"></div>
-  <div class="bush" style="left:30%"></div>
-  <div class="bush" style="left:50%"></div>
-  <div class="bush" style="left:65%"></div>
-  <div class="bush" style="left:80%"></div>
-
-  <!-- repeat -->
-  <div class="bush" style="left:105%"></div>
-  <div class="bush" style="left:120%"></div>
-  <div class="bush" style="left:140%"></div>
-  <div class="bush" style="left:165%"></div>
-</div>
+  <!-- Bushes -->
+  <div class="bushes">
+    <div class="bush" style="left:5%"></div>
+    <div class="bush" style="left:15%"></div>
+    <div class="bush" style="left:30%"></div>
+    <div class="bush" style="left:50%"></div>
+    <div class="bush" style="left:65%"></div>
+    <div class="bush" style="left:80%"></div>
+    <div class="bush" style="left:105%"></div>
+    <div class="bush" style="left:120%"></div>
+    <div class="bush" style="left:140%"></div>
+    <div class="bush" style="left:165%"></div>
+  </div>
 
   <div class="road"></div>
 
-  <div class="bike-group">
-    <div class="bike">
-
-      <div class="shadow"></div>
-
-      <div class="wheel back"></div>
-      <div class="wheel front"></div>
-      <div class="flag-pole"></div>
-
-<div class="flag">
-    <div class="stripe saffron"></div>
-    <div class="stripe white">
-        <div class="chakra"></div>
-    </div>
-    <div class="stripe green"></div>
-</div>
-
-      <div class="frame"></div>
-      <div class="tank"></div>
-      <div class="seat"></div>
-      <div class="backseat"></div>
-      <div class="handle"></div>
-
+  <!-- Military Tank -->
+  <div class="tank-group">
+    <div class="tank tank-movement">
+      <div class="tank-shadow"></div>
+      <div class="tread">
+        <div class="tread-pattern tread-move"></div>
+      </div>
+      
+      <div class="hull"></div>
+      <div class="turret"></div>
+      <div class="gun"></div>
+      <div class="muzzle"></div>
+      <div class="hatch"></div>
+      <div class="commander"></div>
+      <div class="commander-head"></div>
+      
+      <div class="wheel wheel-1"></div>
+      <div class="wheel wheel-2"></div>
+      <div class="wheel wheel-3"></div>
+      <div class="wheel wheel-4"></div>
+      <div class="wheel wheel-5"></div>
+      <div class="wheel wheel-6"></div>
+      
+      <div class="exhaust"></div>
+      <div class="smoke"></div>
       <div class="headlight"></div>
-      <div class="beam"></div>
-
-     <div class="rider">
-  <div class="helmet"></div>
-  <div class="torso"></div>
-  <div class="arm front-arm"></div>
-  <div class="arm back-arm"></div>
-  <div class="leg front-leg"></div>
-  <div class="leg back-leg"></div>
-</div>
-
-
-     <div class="flag-pole"></div>
-
-<div class="flag">
-    <div class="stripe saffron"></div>
-    <div class="stripe white">
-        <div class="chakra"></div>
-    </div>
-    <div class="stripe green"></div>
-</div>
-
-
-
-      <div class="heat"></div>
-
+      
+      <!-- Flag Pole -->
+      <div class="flag-pole"></div>
+      
+      <!-- Flag Container - Now properly attached to pole -->
+      <div class="flag-container">
+        <div class="flag">
+          <div class="chakra-container">
+            <div class="chakra">
+              <div class="chakra-circle"></div>
+              <!-- 24 spokes - now properly visible -->
+              <div class="spoke" style="--i:0"></div>
+              <div class="spoke" style="--i:1"></div>
+              <div class="spoke" style="--i:2"></div>
+              <div class="spoke" style="--i:3"></div>
+              <div class="spoke" style="--i:4"></div>
+              <div class="spoke" style="--i:5"></div>
+              <div class="spoke" style="--i:6"></div>
+              <div class="spoke" style="--i:7"></div>
+              <div class="spoke" style="--i:8"></div>
+              <div class="spoke" style="--i:9"></div>
+              <div class="spoke" style="--i:10"></div>
+              <div class="spoke" style="--i:11"></div>
+              <div class="spoke" style="--i:12"></div>
+              <div class="spoke" style="--i:13"></div>
+              <div class="spoke" style="--i:14"></div>
+              <div class="spoke" style="--i:15"></div>
+              <div class="spoke" style="--i:16"></div>
+              <div class="spoke" style="--i:17"></div>
+              <div class="spoke" style="--i:18"></div>
+              <div class="spoke" style="--i:19"></div>
+              <div class="spoke" style="--i:20"></div>
+              <div class="spoke" style="--i:21"></div>
+              <div class="spoke" style="--i:22"></div>
+              <div class="spoke" style="--i:23"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
