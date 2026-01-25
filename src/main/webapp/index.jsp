@@ -162,7 +162,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width: 100%;
   height: 100%;
   background: repeating-linear-gradient(
-    70deg,
+    140deg,
     transparent 0 25px,
     #555 25px 30px,
     transparent 30px 55px
@@ -178,8 +178,8 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   background: linear-gradient(to right, #556B2F, #6B8E23, #556B2F);
   bottom: 40px;
   left: 40px;
-  border-radius: 20px 20px 0 0;
-  border: 2px solid #2F4F2F;
+  border-radius: 30px 30px 25px 20px;
+  border: 4px solid #2F4F2F;
 }
 
 /* Turret */
@@ -188,7 +188,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width: 180px;
   height: 80px;
   background: linear-gradient(to right, #556B2F, #6B8E23);
-  border-radius: 15px;
+  border-radius: 20px;
   bottom: 140px;
   left: 150px;
   border: 2px solid #2F4F2F;
@@ -210,7 +210,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 .muzzle {
   position: absolute;
   width: 25px;
-  height: 20px;
+  height: 24px;
   background: linear-gradient(to right, #555, #333);
   border-radius: 0 50% 50% 0;
   bottom: 168px;
