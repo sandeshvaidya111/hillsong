@@ -326,7 +326,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 .flag-pole {
   position: absolute;
   width: 5px;
-  height: 140px;
+  height: 300px;
   background: linear-gradient(to top, #333, #555, #333);
   left: 130px;
   bottom: 150px;
@@ -338,8 +338,8 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Flag Container - MOVED TO LEFT SIDE */
 .flag-container-left {
   position: absolute;
-  left: 105px; /* Changed from 405px to 105px */
-  bottom: 200px; /* Same as pole bottom */
+  left: 95px; /* Changed from 405px to 105px */
+  bottom: 270px; /* Same as pole bottom */
   width: 120px;
   height: 80px;
   z-index: 11;
