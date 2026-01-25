@@ -326,10 +326,10 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 .flag-pole {
   position: absolute;
   width: 5px;
-  height: 200px;
+  height: 180px;
   background: linear-gradient(to top, #333, #555, #333);
-  left: 200px;
-  bottom: 200px;
+  left: 180px;
+  bottom: 180px;
   border-radius: 2px;
   z-index: 12;
 }
