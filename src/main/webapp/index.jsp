@@ -338,8 +338,8 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Flag Container - MOVED TO LEFT SIDE */
 .flag-container-left {
   position: absolute;
-  left: 70px; /* Changed from 405px to 105px */
-  bottom: 270px; /* Same as pole bottom */
+  left: 80px; /* Changed from 405px to 105px */
+  bottom: 300px; /* Same as pole bottom */
   width: 100px;
   height: 60px;
   z-index: 11;
