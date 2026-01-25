@@ -210,7 +210,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 .muzzle {
   position: absolute;
   width: 25px;
-  height: 30px;
+  height: 27px;
   background: linear-gradient(to right, #555, #333);
   border-radius: 0 50% 50% 0;
   bottom: 165px;
@@ -329,7 +329,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width: 5px;
   height: 140px;
   background: linear-gradient(to top, #333, #555, #333);
-  left: 300px;
+  left: 200px;
   bottom: 150px;
   border-radius: 2px;
   z-index: 12;
@@ -338,7 +338,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Flag - properly attached to pole */
 .flag-container {
   position: absolute;
-  left: 405px; /* Attached to pole */
+  left: 200px; /* Attached to pole */
   bottom: 200px; /* Same as pole bottom */
   width: 120px;
   height: 80px;
