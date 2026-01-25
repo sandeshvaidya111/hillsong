@@ -329,7 +329,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width: 5px;
   height: 140px;
   background: linear-gradient(to top, #333, #555, #333);
-  left: 200px;
+  left: 150px;
   bottom: 150px;
   border-radius: 2px;
   z-index: 12;
@@ -338,7 +338,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Flag - properly attached to pole */
 .flag-container {
   position: absolute;
-  left: 200px; /* Attached to pole */
+  left: 150px; /* Attached to pole */
   bottom: 200px; /* Same as pole bottom */
   width: 120px;
   height: 80px;
