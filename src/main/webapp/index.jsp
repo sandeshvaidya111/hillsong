@@ -162,7 +162,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width: 100%;
   height: 100%;
   background: repeating-linear-gradient(
-    140deg,
+    100deg,
     transparent 0 25px,
     #555 25px 30px,
     transparent 30px 55px
@@ -178,7 +178,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   background: linear-gradient(to right, #556B2F, #6B8E23, #556B2F);
   bottom: 40px;
   left: 40px;
-  border-radius: 30px 30px 25px 20px;
+  border-radius: 50px 50px 25px 20px;
   border: 4px solid #2F4F2F;
 }
 
@@ -188,7 +188,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width: 180px;
   height: 80px;
   background: linear-gradient(to right, #556B2F, #6B8E23);
-  border-radius: 20px;
+  border-radius: 40px;
   bottom: 140px;
   left: 150px;
   border: 2px solid #2F4F2F;
@@ -252,8 +252,8 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 
 /* Tank wheels */
 .wheel {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   background: #222;
   border-radius: 50%;
   position: absolute;
@@ -284,9 +284,9 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 .exhaust {
   position: absolute;
   width: 30px;
-  height: 40px;
+  height: 100px;
   background: linear-gradient(to top, #222, #333);
-  border-radius: 5px;
+  border-radius: 15px;
   bottom: 100px;
   left: 30px;
   border: 2px solid #111;
@@ -298,16 +298,16 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   left: 20px;
   bottom: 140px;
   width: 40px;
-  height: 60px;
+  height: 160px;
   background: rgba(100, 100, 100, 0.3);
   border-radius: 50%;
   animation: smokePuff 4s infinite;
 }
 
 @keyframes smokePuff {
-  0% { transform: translateY(0) scale(1); opacity: 0.3; }
-  50% { transform: translateY(-20px) scale(1.2); opacity: 0.2; }
-  100% { transform: translateY(-40px) scale(1.5); opacity: 0; }
+  0% { transform: translateY(0) scale(1); opacity: 0.5; }
+  50% { transform: translateY(-20px) scale(1.2); opacity: 0.4; }
+  100% { transform: translateY(-40px) scale(1.5); opacity: 0.3; }
 }
 
 /* Headlights */
