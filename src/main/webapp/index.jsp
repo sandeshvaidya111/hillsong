@@ -178,7 +178,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   background: linear-gradient(to right, #556B2F, #6B8E23, #556B2F);
   bottom: 40px;
   left: 40px;
-  border-radius: 50px 50px 25px 20px;
+  border-radius: 50px 50px 50px 40px;
   border: 4px solid #2F4F2F;
 }
 
@@ -188,7 +188,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   width: 180px;
   height: 80px;
   background: linear-gradient(to right, #556B2F, #6B8E23);
-  border-radius: 40px;
+  border-radius: 30px;
   bottom: 140px;
   left: 150px;
   border: 2px solid #2F4F2F;
@@ -283,20 +283,20 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Exhaust */
 .exhaust {
   position: absolute;
-  width: 30px;
-  height: 100px;
+  width: 20px;
+  height: 200px;
   background: linear-gradient(to top, #222, #333);
   border-radius: 15px;
   bottom: 100px;
-  left: 30px;
+  left: 40px;
   border: 2px solid #111;
 }
 
 /* Smoke effect */
 .smoke {
   position: absolute;
-  left: 20px;
-  bottom: 140px;
+  left: 40px;
+  bottom: 200px;
   width: 40px;
   height: 160px;
   background: rgba(100, 100, 100, 0.3);
@@ -305,9 +305,9 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 }
 
 @keyframes smokePuff {
-  0% { transform: translateY(0) scale(1); opacity: 0.5; }
+  0% { transform: translateY(0) scale(1); opacity: 0.9; }
   50% { transform: translateY(-20px) scale(1.2); opacity: 0.4; }
-  100% { transform: translateY(-40px) scale(1.5); opacity: 0.3; }
+  100% { transform: translateY(-40px) scale(1.5); opacity: 0.7; }
 }
 
 /* Headlights */
