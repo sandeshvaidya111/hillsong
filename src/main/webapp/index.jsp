@@ -506,7 +506,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
       <div class="headlight"></div>
       
       <!-- Flag Pole -->
-      <div class="flag-pole-left"></div>
+     <div class="flag-pole"></div>
       
       <!-- Flag Container - Now properly attached to pole -->
       <div class="flag-container-left">
