@@ -298,7 +298,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
   left: 40px;
   bottom: 200px;
   width: 40px;
-  height: 160px;
+  height: 60px;
   background: rgba(100, 100, 100, 0.3);
   border-radius: 50%;
   animation: smokePuff 4s infinite;
