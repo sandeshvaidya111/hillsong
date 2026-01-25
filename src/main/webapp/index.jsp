@@ -506,39 +506,39 @@ body { margin:0; overflow:hidden; font-family:Arial; }
       <div class="headlight"></div>
       
       <!-- Flag Pole -->
-      <div class="flag-pole"></div>
+      <div class="flag-pole-left"></div>
       
       <!-- Flag Container - Now properly attached to pole -->
-      <div class="flag-container">
-        <div class="flag">
-          <div class="chakra-container">
-            <div class="chakra">
-              <div class="chakra-circle"></div>
+      <div class="flag-container-left">
+        <div class="flag-left">
+          <div class="chakra-container-left">
+            <div class="chakra-left">
+              <div class="chakra-circle-left"></div>
               <!-- 24 spokes - now properly visible -->
-              <div class="spoke" style="--i:0"></div>
-              <div class="spoke" style="--i:1"></div>
-              <div class="spoke" style="--i:2"></div>
-              <div class="spoke" style="--i:3"></div>
-              <div class="spoke" style="--i:4"></div>
-              <div class="spoke" style="--i:5"></div>
-              <div class="spoke" style="--i:6"></div>
-              <div class="spoke" style="--i:7"></div>
-              <div class="spoke" style="--i:8"></div>
-              <div class="spoke" style="--i:9"></div>
-              <div class="spoke" style="--i:10"></div>
-              <div class="spoke" style="--i:11"></div>
-              <div class="spoke" style="--i:12"></div>
-              <div class="spoke" style="--i:13"></div>
-              <div class="spoke" style="--i:14"></div>
-              <div class="spoke" style="--i:15"></div>
-              <div class="spoke" style="--i:16"></div>
-              <div class="spoke" style="--i:17"></div>
-              <div class="spoke" style="--i:18"></div>
-              <div class="spoke" style="--i:19"></div>
-              <div class="spoke" style="--i:20"></div>
-              <div class="spoke" style="--i:21"></div>
-              <div class="spoke" style="--i:22"></div>
-              <div class="spoke" style="--i:23"></div>
+                      <div class="spoke-left" style="--i:0"></div>
+              <div class="spoke-left" style="--i:1"></div>
+              <div class="spoke-left" style="--i:2"></div>
+              <div class="spoke-left" style="--i:3"></div>
+              <div class="spoke-left" style="--i:4"></div>
+              <div class="spoke-left" style="--i:5"></div>
+              <div class="spoke-left" style="--i:6"></div>
+              <div class="spoke-left" style="--i:7"></div>
+              <div class="spoke-left" style="--i:8"></div>
+              <div class="spoke-left" style="--i:9"></div>
+              <div class="spoke-left" style="--i:10"></div>
+              <div class="spoke-left" style="--i:11"></div>
+              <div class="spoke-left" style="--i:12"></div>
+              <div class="spoke-left" style="--i:13"></div>
+              <div class="spoke-left" style="--i:14"></div>
+              <div class="spoke-left" style="--i:15"></div>
+              <div class="spoke-left" style="--i:16"></div>
+              <div class="spoke-left" style="--i:17"></div>
+              <div class="spoke-left" style="--i:18"></div>
+              <div class="spoke-left" style="--i:19"></div>
+              <div class="spoke-left" style="--i:20"></div>
+              <div class="spoke-left" style="--i:21"></div>
+              <div class="spoke-left" style="--i:22"></div>
+              <div class="spoke-left" style="--i:23"></div>
             </div>
           </div>
         </div>
