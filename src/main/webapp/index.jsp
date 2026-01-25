@@ -283,7 +283,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Exhaust */
 .exhaust {
   position: absolute;
-  width: 20px;
+  width: 25px;
   height: 60px;
   background: linear-gradient(to top, #222, #333);
   border-radius: 15px;
@@ -295,13 +295,13 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 /* Smoke effect */
 .smoke {
   position: absolute;
-  left: 40px;
+  left: 32px;
   bottom: 160px;
   width: 40px;
   height: 60px;
   background: rgba(100, 100, 100, 0.3);
   border-radius: 50%;
-  animation: smokePuff 4s infinite;
+  animation: smokePuff 2s infinite;
 }
 
 @keyframes smokePuff {
