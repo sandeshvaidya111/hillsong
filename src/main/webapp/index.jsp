@@ -284,7 +284,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 .exhaust {
   position: absolute;
   width: 20px;
-  height: 200px;
+  height: 60px;
   background: linear-gradient(to top, #222, #333);
   border-radius: 15px;
   bottom: 100px;
@@ -296,7 +296,7 @@ body { margin:0; overflow:hidden; font-family:Arial; }
 .smoke {
   position: absolute;
   left: 40px;
-  bottom: 200px;
+  bottom: 160px;
   width: 40px;
   height: 60px;
   background: rgba(100, 100, 100, 0.3);
